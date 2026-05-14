@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background-light text-gray-900 dark:bg-background-dark dark:text-gray-100;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-500;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  .animated-gradient-bg {
+    background: linear-gradient(-45deg, #1E40AF, #4F46E5, #7C3AED, #2563EB, #1E40AF);
+    background-size: 400% 400%;
+    animation: gradient-shift 12s ease infinite;
+  }
+
+  .status-badge-pending {
+    @apply bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300;
+  }
+
+  .status-badge-processing {
+    @apply bg-blue-50 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300;
+  }
+
+  .status-badge-completed {
+    @apply bg-emerald-50 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300;
+  }
+
+  .kpi-card {
+    @apply bg-white dark:bg-surface-dark rounded-xl p-6 shadow-card 
+           border border-gray-100 dark:border-gray-700/50
+           hover:shadow-card-hover transition-all duration-300;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-gray-400
+           hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:text-primary
+           dark:hover:text-primary-400 transition-all duration-200 font-medium;
+  }
+
+  .nav-item-active {
+    @apply bg-primary-50 dark:bg-primary-900/30 text-primary dark:text-primary-400
+           shadow-sm;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 
+           dark:border-gray-700 rounded-xl text-gray-900 dark:text-gray-100
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500
+           dark:focus:ring-primary-400/30 dark:focus:border-primary-400
+           transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-primary text-white font-semibold rounded-xl
+           hover:bg-primary-700 active:scale-[0.97] 
+           focus:outline-none focus:ring-2 focus:ring-primary-500/50
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-all duration-200 shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300
+           font-semibold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700
+           active:scale-[0.97] focus:outline-none focus:ring-2 focus:ring-gray-300/50
+           transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 bg-error text-white font-semibold rounded-xl
+           hover:bg-red-700 active:scale-[0.97]
+           focus:outline-none focus:ring-2 focus:ring-red-500/50
+           transition-all duration-200;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-gray-900 dark:text-white;
+  }
+
+  .card {
+    @apply bg-white dark:bg-surface-dark rounded-xl shadow-card 
+           border border-gray-100 dark:border-gray-700/50;
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 0%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
